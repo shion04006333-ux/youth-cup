@@ -1,0 +1,2 @@
+entry_number,email,r1_score,r1_rank,approx_answer,approx_error,stage_reached,r2_detail,r3_detail,sf_rank,sf_detail,final_detail,note,published
+1,sample@example.com,91,1,12345,3,Final,Group 1 勝ち抜け,Course B 勝ち抜け,1,12pt,10○2× 優勝,,true

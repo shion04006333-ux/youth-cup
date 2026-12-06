@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youth Cup - マイエントリー</title><link rel="stylesheet" href="css/style.css">
+<script src="js/config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head><body><div class="wrap">
+<div class="logo"><h1>マイエントリー</h1><p>エントリーの確認とキャンセル</p></div>
+<div class="card">
+<div id="login-section">
+  <div class="group"><label class="req" for="email">メールアドレス</label><input type="email" id="email" placeholder="name@example.com"></div>
+  <button class="btn" id="send-btn" type="button">認証コードを送信</button>
+  <div id="code-area" class="hidden">
+    <div class="group"><label class="req" for="code">認証コード（6桁）</label><input id="code" inputmode="numeric" maxlength="6" placeholder="123456"></div>
+    <button class="btn" id="verify-btn" type="button">認証する</button><div class="hint" id="demo-hint"></div>
+  </div><div class="msg" id="login-msg"></div>
+</div>
+<div id="entry-area" class="hidden">
+  <div class="verified">認証済：<strong id="verified-email"></strong></div>
+  <div id="entry-detail" style="margin-top:14px"></div>
+  <div id="result-area" style="margin-top:18px"></div>
+  <button class="btn sub" id="cancel-btn" type="button">このエントリーをキャンセルする</button>
+  <div class="msg" id="entry-msg"></div>
+</div>
+<p style="margin-top:16px"><a href="entry.html">← エントリーフォームへ</a></p>
+</div></div><script src="js/my-entry.js"></script></body></html>

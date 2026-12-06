@@ -1,0 +1,77 @@
+(function(){
+"use strict";
+const cfg = window.YC_CONFIG || {};
+const demo =!cfg.SUPABASE_URL ||!cfg.SUPABASE_ANON_KEY;
+const sb = demo? null: window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+const $ = id => document.getElementById(id);
+let verifiedEmail = "", demoCode = "";
+function msg(el, text, kind){ el.textContent = text; el.className = "msg " + (kind||"");}
+if (demo) msg($("verify-msg"), "Supabase未設定のため、認証コードは画面に表示されます。本番では js/config.js を設定してください。", "warn");
+
+$("send-btn").addEventListener("click", async () => {
+const email = $("email").value.trim().toLowerCase();
+if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg($("verify-msg"), "メールアドレスの形式を確認してください。", "error");
+$("send-btn").disabled = true;
+try {
+if (demo) { demoCode = String(Math.floor(100000 + Math.random()*900000)); $("demo-hint").textContent = "デモ用コード: " + demoCode;}
+else { const { error} = await sb.auth.signInWithOtp({ email, options:{ shouldCreateUser:true}}); if (error) throw error;}
+$("code-area").classList.remove("hidden");
+msg($("verify-msg"), demo? "デモコードを表示しました。": "認証コードを送信しました。メールを確認してください（再送は60秒後から）。", "ok");
+} catch(e){ msg($("verify-msg"), "送信できませんでした: " + (e.message||e), "error");}
+finally { $("send-btn").disabled = false;}
+});
+
+$("verify-btn").addEventListener("click", async () => {
+const email = $("email").value.trim().toLowerCase(), code = $("code").value.trim();
+if (!/^\d{6}$/.test(code)) return msg($("verify-msg"), "6桁のコードを入力してください。", "error");
+try {
+if (demo) { if (code!== demoCode) throw new Error("デモコードが違います。");}
+else { const { error} = await sb.auth.verifyOtp({ email, token: code, type:"email"}); if (error) throw error;}
+verifiedEmail = email;
+$("verified-email").textContent = email;
+$("verify-section").classList.add("hidden"); $("form-body").classList.remove("hidden");
+$("st1").classList.remove("active"); $("st2").classList.add("active");
+} catch(e){ msg($("verify-msg"), "認証できませんでした: " + (e.message||e), "error");}
+});
+
+const fields = [["family-name","姓"],["first-name","名"],["family-kana","セイ"],["first-kana","メイ"],["affiliation","所属"],["grade","学年"],["entry-name","エントリーネーム"],["message","意気込み"]];
+$("confirm-box").addEventListener("toggle", () => {
+  const dl = $("confirm-list"); dl.innerHTML = "";
+  fields.forEach(([id,label]) => {
+    const dt = document.createElement("dt"); dt.textContent = label;
+    const dd = document.createElement("dd"); dd.textContent = $(id).value || "（未入力）";
+    dl.append(dt, dd);
+  });
+});
+
+$("form").addEventListener("submit", async (ev) => {
+ev.preventDefault();
+const v = id => $(id).value.trim();
+if (!v("family-name")||!v("first-name")||!v("family-kana")||!v("first-kana")||!v("affiliation")||!v("grade")||!v("entry-name"))
+return msg($("status-msg"), "必須項目が未入力です。", "error");
+if (!/^[ァ-ヴー]+$/.test(v("family-kana")) ||!/^[ァ-ヴー]+$/.test(v("first-kana")))
+return msg($("status-msg"), "セイ・メイは全角カタカナで入力してください。", "error");
+if (!$("eligibility").checked) return msg($("status-msg"), "参加資格の確認にチェックしてください。", "error");
+$("submit-btn").disabled = true;
+const row = { email: verifiedEmail, family_name:v("family-name"), first_name:v("first-name"),
+family_kana:v("family-kana"), first_kana:v("first-kana"), affiliation:v("affiliation"),
+grade:v("grade"), entry_name:v("entry-name"), message:v("message"), inquiry:v("inquiry"),
+eligibility_confirmed:true};
+try {
+let number;
+if (demo) {
+const list = JSON.parse(localStorage.getItem("yc_demo_entries")||"[]");
+number = list.length + 1; list.push({...row, entry_number:number, created_at:new Date().toISOString(), cancelled:false});
+localStorage.setItem("yc_demo_entries", JSON.stringify(list));
+} else {
+const { data:userData} = await sb.auth.getUser();
+const { data, error} = await sb.from("entries").insert({...row, user_id:userData?.user?.id || null}).select("entry_number").single();
+if (error) throw error; number = data.entry_number;
+}
+$("r-number").textContent = number;
+if (demo) $("r-note").textContent = "この番号はこのブラウザ内だけの仮番号です。本番ではSupabaseから発行されます。";
+$("main-card").classList.add("hidden"); $("result-card").classList.remove("hidden");
+$("st2").classList.remove("active"); $("st3").classList.add("active");
+} catch(e){ msg($("status-msg"), "エントリーできませんでした: " + (e.message||e) + "（同じメールで登録済みの場合はマイエントリーを確認してください）", "error"); $("submit-btn").disabled=false;}
+});
+})();
