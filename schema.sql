@@ -29,20 +29,20 @@ alter table public.entries enable row level security;
 drop policy if exists "insert own" on public.entries;
 create policy "insert own" on public.entries
   for insert to authenticated
-  with check (email = (select email from auth.users where id = auth.uid()));
+  with check (email = (auth.jwt() ->> 'email'));
 
 -- 本人は自分の行だけ見られる
 drop policy if exists "select own" on public.entries;
 create policy "select own" on public.entries
   for select to authenticated
-  using (email = (select email from auth.users where id = auth.uid()));
+  using (email = (auth.jwt() ->> 'email'));
 
 -- 本人は自分の行だけ更新できる（キャンセル用）
 drop policy if exists "update own" on public.entries;
 create policy "update own" on public.entries
   for update to authenticated
-  using (email = (select email from auth.users where id = auth.uid()))
-  with check (email = (select email from auth.users where id = auth.uid()));
+  using (email = (auth.jwt() ->> 'email'))
+  with check (email = (auth.jwt() ->> 'email'));
 
 -- 公開エントリーリスト用ビュー（氏名・メール・連絡事項は含まない）
 create or replace view public.public_entries as
@@ -73,7 +73,7 @@ alter table public.results enable row level security;
 drop policy if exists "select own result" on public.results;
 create policy "select own result" on public.results
   for select to authenticated
-  using (published = true and email = (select email from auth.users where id = auth.uid()));
+  using (published = true and email = (auth.jwt() ->> 'email'));
 -- 書き込みはダッシュボード（運営）からのみ。参加者向けの insert/update ポリシーは作らない。
 
 -- 既に results テーブルを作った場合はこちらも実行: alter table public.results add column if not exists sf_rank integer;

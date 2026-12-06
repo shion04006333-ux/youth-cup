@@ -4,49 +4,67 @@
 <script src="js/config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 </head><body><div class="wrap">
-<div class="logo"><h1>エントリー</h1><p>Youth Cup エントリーフォーム</p></div>
-<ol class="steps"><li class="active" id="st1">1 本人確認</li><li id="st2">2 情報入力</li><li id="st3">3 完了</li></ol>
+<div class="logo"><h1>Youth Cup</h1><p>エントリーフォーム</p></div>
+<ol class="steps">
+  <li class="active" id="step-ind-1"><span class="dot">1</span>メールアドレス</li><span class="bar"></span>
+  <li id="step-ind-2"><span class="dot">2</span>認証コード</li><span class="bar"></span>
+  <li id="step-ind-3"><span class="dot">3</span>情報入力</li><span class="bar"></span>
+  <li id="step-ind-4"><span class="dot">4</span>完了</li>
+</ol>
 
-<div class="card" id="main-card"><form id="form" novalidate>
-<div id="verify-section">
-  <div class="group"><label class="req" for="email">メールアドレス</label>
-  <input type="email" id="email" autocomplete="email" placeholder="name@example.com" required>
-  <div class="hint">認証コードを送信して本人確認をします。</div></div>
-  <button type="button" class="btn" id="send-btn">認証コードを送信</button>
-  <div id="code-area" class="hidden">
-    <div class="group"><label class="req">認証コード（6桁）</label>
-    <input type="text" id="code" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="123456" autocomplete="one-time-code"></div>
-    <button type="button" class="btn" id="verify-btn">認証する</button>
-    <div class="hint" id="demo-hint"></div>
+<!-- 画面1: メールアドレス -->
+<section class="card" id="screen-email">
+  <div class="group" style="margin-top:0">
+    <label class="req" for="email">メールアドレス</label>
+    <input type="email" id="email" autocomplete="email" placeholder="name@example.com">
+    <div class="hint">ⓘ 認証コードを送信して本人確認をします。</div>
   </div>
-  <div class="msg" id="verify-msg"></div>
-</div>
+  <button type="button" class="btn" id="send-btn">認証コードを送信</button>
+  <div class="msg" id="email-msg"></div>
+</section>
 
-<div id="form-body" class="hidden">
+<!-- 画面2: 認証コード -->
+<section class="card hidden" id="screen-code">
+  <p class="lead"><strong id="sent-email"></strong> に認証コードを送信しました。<br>メールに記載された6桁のコードを入力してください。</p>
+  <div class="group">
+    <label class="req" for="code">認証コード（6桁）</label>
+    <input type="text" id="code" class="code-input" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="------" autocomplete="one-time-code">
+    <div class="hint" id="demo-hint"></div>
+    <div class="hint">コードの有効期限は1時間です。届かない場合は迷惑メールフォルダも確認してください。</div>
+  </div>
+  <button type="button" class="btn" id="verify-btn">認証する</button>
+  <div class="msg" id="code-msg"></div>
+  <button type="button" class="linkbtn" id="resend-btn">コードを再送する</button>
+  <button type="button" class="linkbtn" id="back-btn">メールアドレスを変更する</button>
+</section>
+
+<!-- 画面3: 情報入力 -->
+<section class="card hidden" id="screen-form">
+<form id="form" novalidate>
   <div class="verified">メール認証済：<strong id="verified-email"></strong></div>
 
   <h2>基本情報</h2><p class="note">氏名とメールアドレスはエントリーリストには公開されません。ただし、大会当日のプレート・得点表示、および大会後に発行する記録集では本名を使用します。</p>
   <div class="row">
-    <div class="group"><label class="req" for="family-name">姓</label><input id="family-name" maxlength="30" placeholder="山田" required></div>
-    <div class="group"><label class="req" for="first-name">名</label><input id="first-name" maxlength="30" placeholder="太郎" required></div>
+    <div class="group"><label class="req" for="family-name">姓</label><input id="family-name" maxlength="30" placeholder="山田"></div>
+    <div class="group"><label class="req" for="first-name">名</label><input id="first-name" maxlength="30" placeholder="太郎"></div>
   </div>
   <div class="row">
-    <div class="group"><label class="req" for="family-kana">セイ</label><input id="family-kana" maxlength="40" placeholder="ヤマダ" pattern="^[ァ-ヴー]+$" required></div>
-    <div class="group"><label class="req" for="first-kana">メイ</label><input id="first-kana" maxlength="40" placeholder="タロウ" pattern="^[ァ-ヴー]+$" required></div>
+    <div class="group"><label class="req" for="family-kana">セイ</label><input id="family-kana" maxlength="40" placeholder="ヤマダ"></div>
+    <div class="group"><label class="req" for="first-kana">メイ</label><input id="first-kana" maxlength="40" placeholder="タロウ"></div>
   </div>
 
   <h2>大会で表示される情報</h2><p class="note">以下はエントリーリストに公開されます。</p>
   <div class="row">
     <div class="group" style="flex:2"><label class="req" for="affiliation">所属教育機関 <span class="tag">公開</span></label>
-    <input id="affiliation" maxlength="20" placeholder="○○高" required><div class="hint">「○○中」「○○高」のような形で入力してください。非公開を希望する場合は「非公開」と入力してください。</div></div>
+    <input id="affiliation" maxlength="20" placeholder="○○高"><div class="hint">「○○中」「○○高」のような形で入力してください。非公開を希望する場合は「非公開」と入力してください。</div></div>
     <div class="group"><label class="req" for="grade">学年 <span class="tag">公開</span></label>
-    <select id="grade" required><option value="">選択</option>
+    <select id="grade"><option value="">選択</option>
       <option>1年</option><option>2年</option><option>3年</option>
       <option>4年</option><option>5年</option><option>6年</option>
       <option>非公開</option></select></div>
   </div>
   <div class="group"><label class="req" for="entry-name">エントリーネーム <span class="tag">公開</span></label>
-  <input id="entry-name" maxlength="20" placeholder="エントリーリストでの表示名" required>
+  <input id="entry-name" maxlength="20" placeholder="エントリーリストでの表示名">
   <div class="hint">エントリーリストで表示される名前です。</div></div>
 
   <h2>任意</h2>
@@ -54,18 +72,21 @@
   <div class="group"><label for="inquiry">運営への連絡</label><textarea id="inquiry" maxlength="500" placeholder="配慮事項などがあればご記入ください"></textarea></div>
 
   <h2>確認</h2>
-  <div class="group"><label class="check"><input type="checkbox" id="eligibility" required><span>私は <strong>2008年4月2日以降に生まれ</strong> であり、Youth Cup の参加資格を満たします。</span></label></div>
+  <div class="group"><label class="check"><input type="checkbox" id="eligibility"><span>私は <strong>2008年4月2日以降に生まれ</strong> であり、Youth Cup の参加資格を満たします。</span></label></div>
 
   <details id="confirm-box"><summary>入力内容を確認する</summary><dl id="confirm-list"></dl></details>
   <button type="submit" class="btn" id="submit-btn">エントリーを確定する</button>
   <div class="msg" id="status-msg"></div>
-</div>
-</form></div>
+</form>
+</section>
 
-<div class="card result hidden" id="result-card">
+<!-- 画面4: 完了 -->
+<section class="card result hidden" id="screen-done">
+  <div class="done-icon">✓</div>
   <h2>エントリー完了</h2>
-  <p>あなたの受付番号</p><div class="number" id="r-number">---</div>
-  <p class="note" id="r-note">この番号を控えてください。当日はこの番号がエントリーナンバーになります。</p>
-  <a class="btn sub" href="my-entry.html" style="display:block;text-decoration:none;text-align:center">マイエントリーを開く</a>
-</div>
+  <p class="note" style="text-align:center">あなたの受付番号</p>
+  <div class="number" id="r-number">---</div>
+  <p class="note" id="r-note" style="text-align:center">この番号を控えてください。当日はこの番号がエントリーナンバーになります。</p>
+  <a class="btn sub" href="my-entry.html" style="text-decoration:none">マイエントリーを開く</a>
+</section>
 </div><script src="js/entry.js"></script></body></html>
