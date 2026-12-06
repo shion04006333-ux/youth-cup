@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Youth Cup - エントリーリスト</title><link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-size:12.5px;white-space:nowrap}
+td.num{font-weight:800;white-space:nowrap}
+td.name{font-weight:700}
+.count{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+</style>
+</head><body><div class="wrap">
+<div class="logo"><h1>エントリーリスト</h1><p>Youth Cup エントリー状況</p></div>
+<div class="card">
+<p class="count" id="count">読み込み中…</p>
+<table><thead><tr><th>No.</th><th>エントリーネーム</th><th>所属</th><th>学年</th></tr></thead><tbody id="list-body"></tbody></table>
+<div class="msg" id="list-msg"></div>
+<p style="margin-top:16px"><a href="entry.html">← エントリーフォームへ</a>　<a href="my-entry.html">マイエントリー →</a></p>
+</div></div><script src="list.js"></script></body></html>
