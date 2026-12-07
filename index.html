@@ -4,26 +4,30 @@
 <style>
 .hero{background:#1d3a5f;border-radius:20px;padding:36px 22px 30px;text-align:center;color:#fff}
 .hero h1{margin:0;font-size:42px;font-weight:800;letter-spacing:.04em}
-.hero .sub{color:#e9c87e;font-size:16px;margin:8px 0 0;font-weight:700}
-.hero .meta{margin:18px auto 0;font-size:14.5px;line-height:1.9;color:#dbe4f0}
-.hero .meta strong{color:#fff}
+.hero .meta{margin:16px auto 0;font-size:14.5px;line-height:1.9;color:#dbe4f0}
+.hero .meta strong{color:#fff;font-size:17px}
 .cta{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .nav-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 @media(max-width:480px){.nav-cards{grid-template-columns:1fr}}
 .nav-card{display:block;background:var(--card);border:1.5px solid var(--accent2);border-radius:14px;padding:16px;text-decoration:none;color:var(--text)}
 .nav-card b{display:block;font-size:16px;color:var(--accent);margin-bottom:4px}
 .nav-card span{font-size:13px;color:var(--muted);line-height:1.6;display:block}
-ul.rules{margin:8px 0;padding-left:20px;line-height:1.9;font-size:14.5px}
 .news{font-size:14.5px;line-height:1.8}
 .news li{margin-bottom:6px}
 .date{color:var(--accent2);font-weight:700;margin-right:8px}
+details.round{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;background:var(--soft)}
+details.round summary{cursor:pointer;font-weight:700;font-size:15px;color:var(--accent)}
+details.round .body{font-size:14px;line-height:1.8;margin-top:8px}
+details.round .qa{border-top:1px dashed var(--line);padding:10px 0 2px;margin-top:10px}
+details.round .qa b{color:var(--accent)}
+details.round .ans{color:var(--muted)}
+.tbd{color:var(--muted);font-size:13px}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;line-height:1.8}
 </style>
 </head><body><div class="wrap">
 <div class="hero">
 <h1>Youth Cup</h1>
-<p class="sub">中高生クイズ大会</p>
-<p class="meta"><strong>2027年3月 開催予定</strong>（日程は後日発表）<br>会場：ハートフルスクエアーG（岐阜市）<br>対象：2008年4月2日以降に生まれた方</p>
+<p class="meta"><strong>2027年3月20日（土）開催</strong><br>会場：ハートフルスクエアーG（岐阜市）<br>対象：2008年4月2日以降に生まれた方</p>
 <div class="cta">
 <a class="btn" href="entry.html" style="text-decoration:none;background:#dfa83e;color:#1d3a5f;box-shadow:none">エントリーする</a>
 </div>
@@ -37,17 +41,32 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;lin
 <ul class="news" style="list-style:none;padding:0;margin:8px 0">
 <li><span class="date">2026.12</span>公式サイトを公開しました。エントリー受付の開始日はこのページでお知らせします。</li>
 </ul>
-<h2>大会について</h2>
-<p class="lead">Youth Cupは、中高生を対象としたクイズ大会です。ペーパークイズから早押し決勝まで、多彩な形式で「最強の中高生クイズプレイヤー」を決めます。</p>
 <h2>形式</h2>
-<ul class="rules">
-<li><strong>1st Round</strong> — 100問ペーパー（＋近似値クイズ1問）。上位48名が進出</li>
-<li><strong>2nd Round</strong> — アドバンテージ付き 5○2×（4組）</li>
-<li><strong>3rd Round</strong> — コース別クイズ（A〜Dの4コースから選択）</li>
-<li><strong>Extra Round</strong> — 敗者復活戦</li>
-<li><strong>Semi-Final</strong> — 9名による 40問 New York</li>
-<li><strong>Final</strong> — 3名による 10○4×</li>
-</ul>
+<p class="note">各ラウンドをタップすると詳細が開きます。</p>
+<details class="round"><summary>1st Round ― 100問ペーパー</summary><div class="body">100問のペーパークイズ（制限時間20分）と近似値クイズ1問を行います。順位は「得点 → 近似値の誤差 → エントリーナンバー」の順で決め、上位48名が2nd Roundに進出します。</div></details>
+<details class="round"><summary>2nd Round ― アドバンテージ付き 5○2×</summary><div class="body">12名×4組に分かれて行う早押しクイズです。5○（5問正解）で勝ち抜け、2×（2問誤答）で失格。各組の上位5名が3rd Roundに進出します。1st Roundの順位に応じて、開始時にアドバンテージ（1〜4位は3○、5〜12位は2○、13〜24位は1○、25〜48位は0○）が付きます。</div></details>
+<details class="round"><summary>3rd Round ― コース別クイズ</summary><div class="body">4つのコースから1つを選んで挑む早押しクイズです。各コース5名で行い、上位2名がSemi-Finalに進出します。コースは1st Roundの順位順に選択します。<br>Aコース：7Freeze ／ Bコース：7○3× ／ Cコース：7up-down ／ Dコース：7by7</div></details>
+<details class="round"><summary>Extra Round ― 敗者復活</summary><div class="body">ここまでの敗退者を対象とした敗者復活戦です。脱落式の筆記クイズを行い、勝ち残った方で4○1×の早押しクイズを行います。勝者1名がSemi-Finalに進出します。</div></details>
+<details class="round"><summary>Semi-Final ― New York</summary><div class="body">9名で行う早押しクイズ（限定40問）です。正解で+1pt、誤答で−1pt。上位3名がFinalに進出します。同点の場合は「得点 → 正解数 → 1st Roundの順位」で順位を決めます。</div></details>
+<details class="round"><summary>Final ― 10○4×</summary><div class="body">3名で行う早押しクイズ（限定40問）です。10○（10問正解）で優勝、4×（4問誤答）で失格となります。</div></details>
+<h2>問題傾向</h2>
+<p class="lead">出題は短文・中文の問題が中心です。難易度には傾斜がついており、各ラウンドとも序盤は基本的な問題から始まり、終盤に向けて徐々に難しくなります。</p>
+<p class="note">各ラウンドをタップすると例題が開きます。（1st Roundの例題はありません）</p>
+<details class="round"><summary>2nd Round の例題</summary>
+<div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
+<div class="qa"><b>例題2</b><br><span class="tbd">後日掲載します</span></div></details>
+<details class="round"><summary>3rd Round の例題</summary>
+<div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
+<div class="qa"><b>例題2</b><br><span class="tbd">後日掲載します</span></div></details>
+<details class="round"><summary>Extra Round の例題</summary>
+<div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
+<div class="qa"><b>例題2</b><br><span class="tbd">後日掲載します</span></div></details>
+<details class="round"><summary>Semi-Final の例題</summary>
+<div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
+<div class="qa"><b>例題2</b><br><span class="tbd">後日掲載します</span></div></details>
+<details class="round"><summary>Final の例題</summary>
+<div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
+<div class="qa"><b>例題2</b><br><span class="tbd">後日掲載します</span></div></details>
 <h2>参加資格</h2>
 <p class="lead">2008年4月2日以降に生まれた方が参加できます。</p>
 <h2>アクセス</h2>
