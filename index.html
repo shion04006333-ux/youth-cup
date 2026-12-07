@@ -22,6 +22,13 @@ details.round .qa{border-top:1px dashed var(--line);padding:10px 0 2px;margin-to
 details.round .qa b{color:var(--accent)}
 details.round .ans{color:var(--muted)}
 .tbd{color:var(--muted);font-size:13px}
+
+details.sub{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:var(--card)}
+details.sub summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--accent)}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px}
+table.group-table{border-collapse:collapse;font-size:13.5px;white-space:nowrap}
+table.group-table th,table.group-table td{border:1px solid var(--line);padding:6px 9px;text-align:center}
+table.group-table th{background:var(--accent);color:#fff}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;line-height:1.8}
 </style>
 </head><body><div class="wrap">
@@ -29,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;lin
 <h1>Youth Cup</h1>
 <p class="meta"><strong>2027年3月20日（土）開催</strong><br>会場：ハートフルスクエアーG（岐阜市）<br>対象：2008年4月2日以降に生まれた方</p>
 <div class="cta">
-<a class="btn" href="entry.html" style="text-decoration:none;background:#dfa83e;color:#1d3a5f;box-shadow:none">エントリーする</a>
+<a class="btn" href="entry.html" style="text-decoration:none;background:#dfa83e;color:#1d3a5f;box-shadow:none">エントリー（近日受付開始）</a>
 </div>
 </div>
 <div class="nav-cards">
@@ -43,14 +50,22 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:28px;lin
 </ul>
 <h2>形式</h2>
 <p class="note">各ラウンドをタップすると詳細が開きます。</p>
-<details class="round"><summary>1st Round ― 100問ペーパー</summary><div class="body">100問のペーパークイズ（制限時間20分）と近似値クイズ1問を行います。順位は「得点 → 近似値の誤差 → エントリーナンバー」の順で決め、上位48名が2nd Roundに進出します。</div></details>
-<details class="round"><summary>2nd Round ― アドバンテージ付き 5○2×</summary><div class="body">12名×4組に分かれて行う早押しクイズです。5○（5問正解）で勝ち抜け、2×（2問誤答）で失格。各組の上位5名が3rd Roundに進出します。1st Roundの順位に応じて、開始時にアドバンテージ（1〜4位は3○、5〜12位は2○、13〜24位は1○、25〜48位は0○）が付きます。</div></details>
-<details class="round"><summary>3rd Round ― コース別クイズ</summary><div class="body">4つのコースから1つを選んで挑む早押しクイズです。各コース5名で行い、上位2名がSemi-Finalに進出します。コースは1st Roundの順位順に選択します。<br>Aコース：7Freeze ／ Bコース：7○3× ／ Cコース：7up-down ／ Dコース：7by7</div></details>
-<details class="round"><summary>Extra Round ― 敗者復活</summary><div class="body">ここまでの敗退者を対象とした敗者復活戦です。脱落式の筆記クイズを行い、勝ち残った方で4○1×の早押しクイズを行います。勝者1名がSemi-Finalに進出します。</div></details>
-<details class="round"><summary>Semi-Final ― New York</summary><div class="body">9名で行う早押しクイズ（限定40問）です。正解で+1pt、誤答で−1pt。上位3名がFinalに進出します。同点の場合は「得点 → 正解数 → 1st Roundの順位」で順位を決めます。</div></details>
-<details class="round"><summary>Final ― 10○4×</summary><div class="body">3名で行う早押しクイズ（限定40問）です。10○（10問正解）で優勝、4×（4問誤答）で失格となります。</div></details>
+<details class="round"><summary>1st Round ― 100問ペーパー（→48）</summary><div class="body">100問のペーパークイズと近似値クイズ1問を行う。制限時間は20分とする。順位は得点、近似値の誤差、エントリーナンバーの順で決め、上位48名が2nd Roundに進出する。</div></details>
+<details class="round"><summary>2nd Round ― アドバンテージ付き5○2×（12→5）×4</summary><div class="body">4組に分かれて行う。5○で勝ち抜け、2×で失格とする。各組の上位5名が3rd Roundに進出する。限定問題数は各組30問とする。限定問題数終了時点では、○の数、×の数、1st Roundの順位の順で順位を決める。1st Roundの順位に応じてアドバンテージが付き、1st〜4thは3○、5th〜12thは2○、13th〜24thは1○、25th〜48thは0○から開始する。組み分けは下表の通りとする。<div class="table-wrap"><table class="group-table"><tr><th>Group</th><th colspan="12">1st Round の順位</th></tr><tr><th>Group 1</th><td>1st</td><td>5th</td><td>9th</td><td>13th</td><td>17th</td><td>21st</td><td>25th</td><td>29th</td><td>33rd</td><td>37th</td><td>41st</td><td>45th</td></tr><tr><th>Group 2</th><td>2nd</td><td>6th</td><td>10th</td><td>14th</td><td>18th</td><td>22nd</td><td>26th</td><td>30th</td><td>34th</td><td>38th</td><td>42nd</td><td>46th</td></tr><tr><th>Group 3</th><td>3rd</td><td>7th</td><td>11th</td><td>15th</td><td>19th</td><td>23rd</td><td>27th</td><td>31st</td><td>35th</td><td>39th</td><td>43rd</td><td>47th</td></tr><tr><th>Group 4</th><td>4th</td><td>8th</td><td>12th</td><td>16th</td><td>20th</td><td>24th</td><td>28th</td><td>32nd</td><td>36th</td><td>40th</td><td>44th</td><td>48th</td></tr></table></div></div></details>
+<details class="round"><summary>3rd Round ― コース別クイズ（5→2）×4</summary><div class="body">4つのコースから1つを選択して行う。各コース5名で行い、上位2名がSemi-Finalに進出する。限定問題数は各コース30問とする。コース選択は、2nd Roundの順位、1st Roundの順位の順に並んだ者から、Course Aより順に行う。各コースをタップするとルールが開く。
+<details class="sub"><summary>Course A ― 7Freeze</summary><div class="body">7○で勝ち抜けとする。n回目の誤答をした者は、その次の問題からn問の間、解答権を失う。</div></details>
+<details class="sub"><summary>Course B ― 7○3×</summary><div class="body">7○で勝ち抜け、3×で失格とする。</div></details>
+<details class="sub"><summary>Course C ― 7up-down</summary><div class="body">誤答をすると+1×となり、それまでの○の数は0に戻る。7○で勝ち抜け、2×で失格とする。</div></details>
+<details class="sub"><summary>Course D ― 7by7</summary><div class="body">開始時の値をx=0、y=7とする。正解でxが1増え、誤答でyが1減る。xy≧49で勝ち抜け、y=0で失格とする。限定問題数終了時点では、xyの大きさ、xの大きさ、1st Roundの順位の順で順位を決める。</div></details>
+</div></details>
+<details class="round"><summary>Extra Round ― 敗者復活（→1）</summary><div class="body">ここまでの敗退者を対象とする。各stepをタップするとルールが開く。
+<details class="sub"><summary>1st step ― 脱落式筆記</summary><div class="body">誤答と無回答の合計が2回となった時点で脱落とする。残りが10名以下となった時点で終了する。限定問題数は10問とし、最大10名が2nd stepに進出する。</div></details>
+<details class="sub"><summary>2nd step ― 4○1×</summary><div class="body">4○で勝ち抜け、1×で失格とする。限定問題数は20問とし、勝者1名がSemi-Finalに進出する。ただし、1st stepで起立者が11名以上の状態から1名となった場合は2nd stepを行わず、その1名を敗者復活とする。</div></details>
+</div></details>
+<details class="round"><summary>Semi-Final ― New York（9→3）</summary><div class="body">9名で行う。正解は+1pt、誤答は−1ptとする。限定問題数は40問とし、上位3名がFinalに進出する。順位は得点、正解数、1st Roundの順位の順で決める。</div></details>
+<details class="round"><summary>Final ― 10○4×（3→1）</summary><div class="body">3名で行う。10○で優勝、4×で失格とする。限定問題数は40問とする。限定問題数終了時点では、○の数、×の数、1st Roundの順位の順で順位を決める。</div></details>
 <h2>問題傾向</h2>
-<p class="lead">出題は短文・中文の問題が中心です。難易度には傾斜がついており、各ラウンドとも序盤は基本的な問題から始まり、終盤に向けて徐々に難しくなります。</p>
+<p class="lead">出題は短文・中文の問題が中心です。難易度は傾斜付きです。</p>
 <p class="note">各ラウンドをタップすると例題が開きます。（1st Roundの例題はありません）</p>
 <details class="round"><summary>2nd Round の例題</summary>
 <div class="qa"><b>例題1</b><br><span class="tbd">後日掲載します</span></div>
