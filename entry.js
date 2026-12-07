@@ -4,6 +4,12 @@ const cfg = window.YC_CONFIG || {};
 const demo = !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY;
 const sb = demo ? null : window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 const $ = id => document.getElementById(id);
+if (cfg.ENTRIES_OPEN === false) {
+  document.querySelector(".steps").classList.add("hidden");
+  ["screen-email","screen-code","screen-form","screen-done"].forEach(id => { const el = $(id); if (el) el.classList.add("hidden"); });
+  $("screen-closed").classList.remove("hidden");
+  return;
+}
 let verifiedEmail = "", demoCode = "", resendTimer = null;
 
 function msg(el, text, kind){ el.textContent = text; el.className = "msg " + (kind || ""); }
